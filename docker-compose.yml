@@ -18,14 +18,18 @@ services:
       - db
   db:
     container_name: shynet_database
-    image: postgres
+    # Pinned on purpose: a PostgreSQL major upgrade needs a dump/restore or pg_upgrade.
+    image: postgres:18
     restart: always
     environment:
       - "POSTGRES_USER=${DB_USER}"
       - "POSTGRES_PASSWORD=${DB_PASSWORD}"
       - "POSTGRES_DB=${DB_NAME}"
     volumes:
-      - shynet_db:/var/lib/postgresql/data
+      # PostgreSQL 18+ images store data in /var/lib/postgresql/<major>/docker.
+      # Existing installations that mounted /var/lib/postgresql/data (PostgreSQL <= 17)
+      # must dump and restore their data before switching to this layout.
+      - shynet_db:/var/lib/postgresql
     networks:
       - internal
   webserver:
