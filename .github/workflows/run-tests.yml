@@ -7,10 +7,16 @@ permissions:
 
 jobs:
   test:
+    name: test (postgres:${{ matrix.postgres }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # oldest version supported by Django 6.1, and the newest release
+        postgres: ["15-alpine", "alpine"]
     services:
       db:
-        image: postgres:18-alpine
+        image: postgres:${{ matrix.postgres }}
         env:
           POSTGRES_USER: shynet_db_user
           POSTGRES_PASSWORD: shynet_db_user_password

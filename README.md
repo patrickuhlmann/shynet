@@ -91,6 +91,10 @@ Shynet is pretty simple, but there are a few key terms you need to know in order
 
 **Sessions** are a collection of hits (or just one) that are made by the same browser in a short period of time.
 
+## Compatibility
+
+Shynet runs on PostgreSQL 15 or newer (the range supported by Django 6.1) and on SQLite. The CI test suite runs against PostgreSQL 15 and against the newest PostgreSQL release (currently 19) on every push. Note that PostgreSQL 18+ images keep their data in a version-specific subdirectory of `/var/lib/postgresql`, and a major upgrade needs a dump/restore or `pg_upgrade`.
+
 ## Installation
 
 You can find instructions on getting started and usage in the [Usage Guide](GUIDE.md#installation). Out of the box, we support deploying via a simple Docker container, docker-compose, Heroku, or Kubernetes (see [kubernetes](/kubernetes)).
