@@ -17,7 +17,7 @@ FROM python:${PYTHON_VERSION}-alpine AS build
 
 WORKDIR /usr/src/shynet
 
-RUN apk add --no-cache gcc musl-dev postgresql-dev libffi-dev gettext npm
+RUN apk add --no-cache gettext npm
 
 # Python dependencies into an isolated venv which is copied to the runtime image
 ENV VIRTUAL_ENV=/opt/venv
@@ -45,7 +45,7 @@ FROM python:${PYTHON_VERSION}-alpine
 ARG GF_UID="500"
 ARG GF_GID="500"
 
-RUN apk add --no-cache bash postgresql-libs && \
+RUN apk add --no-cache bash && \
 	addgroup --system -g $GF_GID appgroup && \
 	adduser appuser --system --uid $GF_UID -G appgroup && \
 	mkdir -p /var/local/shynet/db/ && \
