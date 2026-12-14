@@ -17,7 +17,7 @@ PyYAML = "*"
 user-agents = "*"
 rules = "*"
 gunicorn = "*"
-psycopg2-binary = "*"
+psycopg = {version = "*", extras = ["binary"]}
 redis = "*"
 pycountry = "*"
 html2text = "*"

@@ -117,7 +117,7 @@ if os.getenv("SQLITE", "False") == "True":
 else:
     DATABASES = {
         "default": {
-            "ENGINE": "django.db.backends.postgresql_psycopg2",
+            "ENGINE": "django.db.backends.postgresql",
             "NAME": os.environ.get("DB_NAME"),
             "USER": os.environ.get("DB_USER"),
             "PASSWORD": os.environ.get("DB_PASSWORD"),
@@ -147,7 +147,7 @@ if "DATABASE_URL" in os.environ:
         }
     )
     if url.scheme == "postgres":
-        DATABASES["default"]["ENGINE"] = "django.db.backends.postgresql_psycopg2"
+        DATABASES["default"]["ENGINE"] = "django.db.backends.postgresql"
 
 # Password validation
 # https://docs.djangoproject.com/en/2.2/ref/settings/#auth-password-validators
